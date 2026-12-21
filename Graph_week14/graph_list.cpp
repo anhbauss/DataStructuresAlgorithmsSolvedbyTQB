@@ -29,7 +29,36 @@ void init_graph(Graph* g, int n){
 void add_edge(Graph* g, int u, int v, int value){
      if(g==nullptr) return;
      Node* temp = new Node;
-        
+    temp->dinh_ke = v;
+    temp->data = value;
+    temp->next = g->cac_dinh[u];
+    return;
+}
+
+void print_graph(Graph* g){
+     if(g==nullptr) return;
+     for(int i=0;i<g->so_dinh;i++){
+        Node* p = g->cac_dinh[i];
+        while(p!=nullptr){
+            cout<<"("<<p->dinh_ke<<p->data<<")||";
+        }
+        cout<<endl;
+     }
+     return;
+}
+
+int main(){
+    Graph g;
+    int so_dinh, so_canh;
+    cin>>so_dinh;
+    init_graph(&g,so_dinh);
+    for (int i = 0; i < so_canh; i++) {
+        int u, v, data;
+        cin >> u >> v >> data;
+        add_edge(&g, u, v, data);
+    }
+    print_graph(&g);
+return 0;
 }
 
 
