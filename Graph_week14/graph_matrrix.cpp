@@ -4,7 +4,7 @@
 using namespace std;
 
 
-typedef struct Graph{
+struct Graph{
     int so_dinh;
     int Mattrix_graph[MAX_DINH][MAX_DINH];
 };
@@ -26,7 +26,7 @@ void init_graph(Graph* g, int n){
 void add_edge(Graph* g, int u, int v, int value){
      int* temp;
      temp = &(g->Mattrix_graph[0][0]);
-     temp += u*(g->so_dinh);
+     temp += u*MAX_DINH;
      temp += v;
      *temp = value;
      return;
@@ -34,11 +34,12 @@ void add_edge(Graph* g, int u, int v, int value){
 
 void print_graph(Graph* g){
     int i=0,j=0;
+    if(g==nullptr) return;
     for(i=0;i<g->so_dinh;i++){
         for(j=0;j<g->so_dinh;j++){
             cout<<g->Mattrix_graph[i][j]<<" ";
-            if(j==g->so_dinh) cout<<endl;
         }
+        cout<<endl;
     }
     return;
 }
