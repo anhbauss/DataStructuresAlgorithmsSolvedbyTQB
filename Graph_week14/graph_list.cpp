@@ -19,7 +19,19 @@ void init_graph(Graph* g, int n){
         cout<<"Do thi qua lon, khoi tao lai"<<endl;
         return;
     }
+    g->so_dinh =n;
+    for(int i=0;i<n;i++){
+    g->cac_dinh[i]=nullptr;
+    }
+    return;
 }
+
+void add_edge(Graph* g, int u, int v, int value){
+     if(g==nullptr) return;
+     Node* temp = new Node;
+        
+}
+
 
 
 
