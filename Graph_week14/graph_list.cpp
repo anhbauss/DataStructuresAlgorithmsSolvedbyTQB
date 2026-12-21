@@ -32,6 +32,7 @@ void add_edge(Graph* g, int u, int v, int value){
     temp->dinh_ke = v;
     temp->data = value;
     temp->next = g->cac_dinh[u];
+    g->cac_dinh[u]= temp;
     return;
 }
 
@@ -41,6 +42,7 @@ void print_graph(Graph* g){
         Node* p = g->cac_dinh[i];
         while(p!=nullptr){
             cout<<"("<<p->dinh_ke<<p->data<<")||";
+            p=p->next;
         }
         cout<<endl;
      }
@@ -50,7 +52,7 @@ void print_graph(Graph* g){
 int main(){
     Graph g;
     int so_dinh, so_canh;
-    cin>>so_dinh;
+    cin>>so_dinh>>so_canh;
     init_graph(&g,so_dinh);
     for (int i = 0; i < so_canh; i++) {
         int u, v, data;
