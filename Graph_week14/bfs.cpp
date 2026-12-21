@@ -45,3 +45,29 @@ void bfs_all_graph(Graph* g){
     }
     return;
 }
+void add_edge(Graph* g, int u, int v, int value){
+     if(g==nullptr) return;
+     Node* temp = new Node;
+    temp->dinh_ke = v;
+    temp->data = value;
+    temp->next = g->cac_dinh[u];
+    g->cac_dinh[u]= temp;
+    return;
+}
+int main(){
+    Graph g;
+    int edge[13][3]={
+         {0, 6, 1},{7, 6, 1},{8, 7, 1},
+        {0, 8, 1},{0, 9, 1}, {0, 10, 1}, 
+        {1, 0, 1},{0, 2, 1},{2, 3, 1},  
+        {3, 4, 1},{2, 4, 1},{4, 5, 1},   
+        {6, 5, 1}
+    };
+    int so_canh = 13;
+    for(int i=0;i<so_canh;i++){
+        add_edge(&g, edge[i][0],edge[i][1],edge[i][2]);
+    }
+    cout << "BFS tu dinh 0 : ";
+    bfs_all_graph(&g);
+return 0;
+}
