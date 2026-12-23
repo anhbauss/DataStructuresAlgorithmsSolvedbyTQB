@@ -11,3 +11,15 @@
 + Tiếp tục dùng hàm is_identical để kiểm tra cây con bên phải và cây con bên trái của hai cây.
 + Dùng toán tử && để gán lại giá trị cho check vì hai cây chỉ giống nhau khi giá trị tại node hiện tại giống nhau, cây con bên trái và cây con bên phải tương ứng cũng giống nhau.
 + Trả về giá trị của biến check.
+
+# EX2:
+## Chi tiết giải thuật tính chiều cao của cây nhị phân:
+
++ Input: Con trỏ root trỏ vào gốc của cây.
++ Output: Chiều cao của cây.
++ Dùng đệ quy để tính chiều cao của các cây con.
++ Nếu con trỏ root bằng NULL thì trả về 0.
++ Tạo hai biến leftHeight và rightHeight để lưu chiều cao của cây con bên trái và cây con bên phải, lần lượt gọi hàm cal_height với root->lp và root->rp.
++ Dùng hàm max để tìm giá trị lớn hơn trong hai biến leftHeight và rightHeight rồi lưu vào biến bigger.
++ Trả về bigger + 1 vì phải tính thêm node hiện tại.
++ Sau khi kết thúc đệ quy thì sẽ tính được chiều cao của cây ban đầu.
