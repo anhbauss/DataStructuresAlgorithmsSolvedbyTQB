@@ -24,3 +24,19 @@ void insertBST(Node** root, int x){
             insertBST(&(*root)->rp, x);
     }
 }
+int max(int a, int b){
+    return (a>b) ?a :b;
+}
+
+int cal_height(Node* root) {
+    if (root == NULL) {
+        return 0;
+    }
+
+    int leftHeight = cal_height(root->lp);
+    int rightHeight = cal_height(root->rp);
+
+    int bigger = max(leftHeight, rightHeight);
+    return bigger + 1;
+}
+
