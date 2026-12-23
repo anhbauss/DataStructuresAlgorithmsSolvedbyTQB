@@ -39,4 +39,15 @@ int cal_height(Node* root) {
     int bigger = max(leftHeight, rightHeight);
     return bigger + 1;
 }
+int main(){
+    Node* root = NULL;
+    int a[5] = {10, 5, 15, 3, 7};
 
+    for(int i = 0; i < 5; i++){
+        insertBST(&root, a[i]);
+    }
+
+    printf("Chieu cao cua cay: %d", cal_height(root));
+
+    return 0;
+}
