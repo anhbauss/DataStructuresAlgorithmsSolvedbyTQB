@@ -62,5 +62,9 @@ int main(){
     for(int i = 0; i < 5; i++){
         insertBST(&root, a[i]);
     }
+     deleteT(&root);
+
+    if(root == NULL)
+        printf("Cay da duoc xoa");
     return 0;
 }
