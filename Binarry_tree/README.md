@@ -23,3 +23,17 @@
 + Dùng hàm max để tìm giá trị lớn hơn trong hai biến leftHeight và rightHeight rồi lưu vào biến bigger.
 + Trả về bigger + 1 vì phải tính thêm node hiện tại.
 + Sau khi kết thúc đệ quy thì sẽ tính được chiều cao của cây ban đầu.
+
+# EX3:
+## Chi tiết giải thuật xóa toàn bộ cây nhị phân:
+
++ Input: Con trỏ cấp hai Node** root.
++ Nếu root hoặc *root bằng NULL thì kết thúc hàm.
++ Tạo một con trỏ temp để lưu địa chỉ của node hiện tại.
++ Xét các trường hợp của node hiện tại:
+  * Nếu cả lp và rp đều bằng NULL thì dùng hàm free để xóa node hiện tại.
+  * Nếu cả lp và rp đều khác NULL thì gọi đệ quy hàm deleteT để xóa cây con bên trái và cây con bên phải, sau đó xóa node hiện tại.
+  * Nếu chỉ có lp khác NULL thì gọi hàm deleteT để xóa cây con bên trái rồi xóa node hiện tại.
+  * Nếu chỉ có rp khác NULL thì làm tương tự với cây con bên phải.
++ Sau mỗi lần dùng free thì gán lại *root = NULL.
++ Sau khi kết thúc đệ quy thì tất cả các node trong cây đều được xóa.
