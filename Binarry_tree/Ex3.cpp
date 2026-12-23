@@ -24,17 +24,35 @@ void insertBST(Node** root, int x){
             insertBST(&(*root)->rp, x);
     }
 }
+void deleteT(Node** root) {
+    if (root == NULL) {
+        return;
+    }
 
-void  deleteT(Node** root, int  value) {
-    if (*root != NULL) {
-        if (value < (*root)->key)  
-            deleteT(&(*root)->lp, value);
-        else  if (value > (*root)->key)  
-            deleteT(&(*root)->rp, value);
-        else  delNode(root);    //Xoá gốc của cây
+    if (*root == NULL) {
+        return;
+    }
+
+    Node* temp = *root;
+
+    if (temp->lp == NULL && temp->rp == NULL) {
+        free(temp);
+        *root = NULL;
+    } else if (temp->lp != NULL && temp->rp != NULL) {
+        deleteT(&temp->lp);
+        deleteT(&temp->rp);
+        free(temp);
+        *root = NULL;
+    } else if (temp->lp != NULL && temp->rp == NULL) {
+        deleteT(&temp->lp);
+        free(temp);
+        *root = NULL;
+    } else {
+        deleteT(&temp->rp);
+        free(temp);
+        *root = NULL;
     }
 }
-
 
 
 int main(){
@@ -44,6 +62,5 @@ int main(){
     for(int i = 0; i < 5; i++){
         insertBST(&root, a[i]);
     }
-
     return 0;
 }
