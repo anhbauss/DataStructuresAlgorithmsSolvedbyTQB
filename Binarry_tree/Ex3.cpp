@@ -25,6 +25,18 @@ void insertBST(Node** root, int x){
     }
 }
 
+void  deleteT(Node** root, int  value) {
+    if (*root != NULL) {
+        if (value < (*root)->key)  
+            deleteT(&(*root)->lp, value);
+        else  if (value > (*root)->key)  
+            deleteT(&(*root)->rp, value);
+        else  delNode(root);    //Xoá gốc của cây
+    }
+}
+
+
+
 int main(){
     Node* root = NULL;
     int a[5] = {10, 5, 15, 3, 7};
