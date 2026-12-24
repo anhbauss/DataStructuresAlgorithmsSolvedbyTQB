@@ -62,21 +62,29 @@ void insert_to_queue(Node* root,int A[]){
 
 int main(){
     Node* root = NULL;
-    int a[5] = {10, 5, 15, 3, 7};
+    int a[7] = {10, 5, 15, 3, 7, 12, 17};
 
-    for(int i = 0; i < 5; i++){
+    for(int i = 0; i < 7; i++){
         insertBST(&root, a[i]);
     }
     int height = cal_height(root);
     int max_num = pow(2,height)-1;
-    int A[max_num];
+    int* A = new int[max_num];
     insert_to_queue(root,A);
-    int node_Checked=0;
-    for(int i=height;i>0;i--){
-        for(int j=node_Checked;j<node_Checked+pow(2,i-1)-1;j++){
-            cout<<A[j]<<" "<<A[pow(2,i)-1-j]<<" ";
+    int node_Checked = 0;
+    for(int i = 0; i < height; i++){
+        int num = pow(2,i);
+        int left = node_Checked;
+        int right = node_Checked + num - 1;
+        while(left < right){
+            cout << A[left] << " " << A[right] << " ";
+            left++;
+            right--;
         }
-        node_Checked +=pow(2,i-1);
+        if(left == right)
+            cout << A[left] << " ";
+        node_Checked += num;
     }
+    delete A;
     return 0;
 }
