@@ -70,4 +70,18 @@
 + Gọi hàm hienThi_postorder(root->lp) để duyệt cây con bên trái.
 + Tiếp tục gọi hàm hienThi_postorder(root->rp) để duyệt cây con bên phải.
 + Sau khi đã duyệt cây con bên trái và bên phải thì in giá trị data của node hiện tại ra màn hình.
-+ Tiếp tục như trên cho đến khi duyệt hết cây, các
++ Tiếp tục như trên cho đến khi duyệt hết cây, các node trong cây.
++ Các node sẽ được duyệt theo thứ tự trái, phải, goocs.
+
+# EX7:
+## Chi tiết giải thuật duyệt cây theo thứ tự level order:
+
++ Input: Con trỏ root trỏ vào gốc của cây.
++ Dùng CTDL queue<Node*> để lưu các con trỏ trỏ vào các node trong cây.
++ Kiểm tra nếu root bằng NULL thì kết thúc hàm, nếu không thì đẩy root vào queue.
++ Duyệt hàng đợi cho đến khi hàng đợi rỗng:
+  * Tạo một con trỏ temp để lưu phần tử đầu tiên trong hàng đợi rồi dùng hàm pop() để xóa phần tử đó khỏi hàng đợi.
+  * In giá trị data tại temp ra màn hình.
+  * Nếu temp có node con bên trái thì đẩy temp->lp vào hàng đợi.
+  * Tương tự nếu có node con bên phải thì đẩy temp->rp vào hàng đợi.
++ Tiếp tục duyệt như trên cho đến khi hàng đợi rỗng thì sẽ duyệt được hết các node trong cây theo từng tầng.
