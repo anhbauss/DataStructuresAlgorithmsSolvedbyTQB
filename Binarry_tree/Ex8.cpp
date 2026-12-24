@@ -1,4 +1,3 @@
-
 #include<stdio.h>
 #include<stdlib.h>
 #include<iostream>
@@ -28,12 +27,13 @@ void insertBST(Node** root, int x){
             insertBST(&(*root)->rp, x);
     }
 }
-void insert_to_queue(Node* root){
+void insert_to_queue(Node* root, int i){
     if(root == NULL)
         return;
     queue<Node*> q;
     q.push(root);
     while(q.empty()!=1){
+        if(i%2==0){
         Node* temp = q.front();
         q.pop();
         cout<<temp->data<<" ";
@@ -42,7 +42,19 @@ void insert_to_queue(Node* root){
 
         if(temp->rp != NULL)
             q.push(temp->rp);
-    }
+        }
+        else{
+            Node* temp = q.front();
+        q.pop();
+        cout<<temp->data<<" ";
+        if(temp->rp != NULL)
+            q.push(temp->rp);
+
+        if(temp->lp != NULL)
+            q.push(temp->lp);
+        }
+}
+i++;
 }
 
 int main(){
