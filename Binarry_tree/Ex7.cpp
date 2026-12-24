@@ -1,7 +1,9 @@
 #include<stdio.h>
 #include<stdlib.h>
+#include<iostream>
 #include<queue>
 
+using namespace std;
 typedef struct Node{
     int data;
     struct Node* lp;
@@ -25,18 +27,23 @@ void insertBST(Node** root, int x){
             insertBST(&(*root)->rp, x);
     }
 }
-void insert_to_queue(Node* root, queue<Node*> q ){
-if(root == nullptr) return;
-cout<<root->data<<" ";
-if(root->lp!=NULL) q.push(root->lp);
-if(root->rp!=NULL) q.push(root->rp);
-while(isempty(q)!=1){
-        Node* temp = pop(&q);
+void insert_to_queue(Node* root){
+    if(root == NULL)
+        return;
+    queue<Node*> q;
+    q.push(root);
+    while(q.empty()!=1){
+        Node* temp = q.front();
+        q.pop();
         cout<<temp->data<<" ";
-        if(temp->lp) q.push(temp->lp);
-        if(temp->rp) q.push(temp->rp);
+        if(temp->lp != NULL)
+            q.push(temp->lp);
+
+        if(temp->rp != NULL)
+            q.push(temp->rp);
     }
 }
+
 int main(){
     Node* root = NULL;
     int a[5] = {10, 5, 15, 3, 7};
@@ -44,5 +51,6 @@ int main(){
     for(int i = 0; i < 5; i++){
         insertBST(&root, a[i]);
     }
+    insert_to_queue(root);
     return 0;
 }
