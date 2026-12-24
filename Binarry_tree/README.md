@@ -85,3 +85,18 @@
   * Nếu temp có node con bên trái thì đẩy temp->lp vào hàng đợi.
   * Tương tự nếu có node con bên phải thì đẩy temp->rp vào hàng đợi.
 + Tiếp tục duyệt như trên cho đến khi hàng đợi rỗng thì sẽ duyệt được hết các node trong cây theo từng tầng.
+
+# EX8:
+## Chi tiết giải thuật duyệt cây theo thứ tự spiral order:
+
++ Input: Con trỏ root trỏ vào gốc của cây.
++ Dùng CTDL queue<Node*> để lưu các con trỏ trỏ vào các node trong cây.
++ Khởi tạo biến i=0 để xác định tầng đang duyệt.
++ Kiểm tra nếu root bằng NULL thì kết thúc hàm, nếu không thì đẩy root vào hàng đợi.
++ Duyệt cho đến khi hàng đợi rỗng:
+  * Tạo biến n=q.size() để lưu số lượng node thuộc tầng hiện tại.
+  * Tạo một vector<int> a để lưu tạm thời giá trị của các node thuộc tầng đó.
+  * Dùng biến j để duyệt n phần tử đầu tiên trong hàng đợi, với mỗi phần tử thì lưu giá trị data vào vector a rồi xóa phần tử đó khỏi hàng đợi. Nếu có node con bên trái hoặc bên phải thì lần lượt đẩy vào hàng đợi.
+  * Sau khi duyệt hết các node thuộc tầng hiện tại, kiểm tra nếu i%2==0 thì in các giá trị trong vector a từ đầu đến cuối, ngược lại thì in từ cuối về đầu.
+  * Tăng biến i lên 1 để tiếp tục duyệt tầng tiếp theo.
++ Tiếp tục như trên cho đến khi hàng đợi rỗng thì sẽ duyệt được hết cây theo thứ tự xoắn ốc.
