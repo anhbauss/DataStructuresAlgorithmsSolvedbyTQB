@@ -60,3 +60,14 @@
 + Tiếp tục gọi hàm hienThi_preorder(root->rp) để duyệt cây con bên phải.
 + Tiếp tục như trên cho đến khi duyệt hết các node trong cây.
 + Các node sẽ được duyệt theo thứ tự gốc, trái, phải.
+
+# EX6:
+## Chi tiết giải thuật duyệt cây theo thứ tự postorder:
+
++ Input: Con trỏ root trỏ vào gốc của cây.
++ Dùng đệ quy để duyệt các node trong cây.
++ Nếu root bằng NULL thì kết thúc hàm.
++ Gọi hàm hienThi_postorder(root->lp) để duyệt cây con bên trái.
++ Tiếp tục gọi hàm hienThi_postorder(root->rp) để duyệt cây con bên phải.
++ Sau khi đã duyệt cây con bên trái và bên phải thì in giá trị data của node hiện tại ra màn hình.
++ Tiếp tục như trên cho đến khi duyệt hết cây, các

@@ -24,3 +24,12 @@ void insertBST(Node** root, int x){
             insertBST(&(*root)->rp, x);
     }
 }
+int main(){
+    Node* root = NULL;
+    int a[5] = {10, 5, 15, 3, 7};
+
+    for(int i = 0; i < 5; i++){
+        insertBST(&root, a[i]);
+    }
+    return 0;
+}
