@@ -37,3 +37,15 @@
   * Nếu chỉ có rp khác NULL thì làm tương tự với cây con bên phải.
 + Sau mỗi lần dùng free thì gán lại *root = NULL.
 + Sau khi kết thúc đệ quy thì tất cả các node trong cây đều được xóa.
+
+# EX4:
+## Chi tiết giải thuật duyệt cây theo thứ tự inorder:
+
++ Input: Con trỏ root trỏ vào gốc của cây.
++ Dùng đệ quy để duyệt các node trong cây.
++ Nếu root bằng NULL thì kết thúc hàm.
++ Gọi hàm hienThi_inorder(root->lp) để duyệt các node thuộc cây con bên trái.
++ In giá trị data của node hiện tại ra màn hình.
++ Tiếp tục gọi hàm hienThi_inorder(root->rp) để duyệt các node thuộc cây con bên phải.
++ Sau khi kết thúc đệ quy, do cây ban đầu là cây nhị phân tìm kiếm nên các giá trị được in ra theo thứ tự tăng dần.
+
