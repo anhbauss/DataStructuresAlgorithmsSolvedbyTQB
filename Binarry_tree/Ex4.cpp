@@ -25,6 +25,14 @@ void insertBST(Node** root, int x){
     }
 }
 
+void hienThi_inorder(Node* root) {
+    if (root == NULL)
+        return;
+    hienThi_inorder(root->lp);
+    printf("%d ", root->data);
+    hienThi_inorder(root->rp);
+}
+
 
 int main(){
     Node* root = NULL;
@@ -33,6 +41,6 @@ int main(){
     for(int i = 0; i < 5; i++){
         insertBST(&root, a[i]);
     }
-
+    hienThi_inorder(root);
     return 0;
 }
