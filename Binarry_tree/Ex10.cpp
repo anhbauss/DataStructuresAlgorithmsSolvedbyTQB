@@ -71,10 +71,12 @@ int main(){
     int max_num = pow(2,height)-1;
     int A[max_num];
     insert_to_queue(root,A);
-    for(int i=0;i<height-1;i++){
-        for(int j=0;j<pow(2,i)-1;j++){
+    int node_Checked=0;
+    for(int i=height;i>0;i--){
+        for(int j=node_Checked;j<node_Checked+pow(2,i-1)-1;j++){
             cout<<A[j]<<" "<<A[pow(2,i)-1-j]<<" ";
         }
+        node_Checked +=pow(2,i-1);
     }
     return 0;
 }
