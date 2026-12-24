@@ -2,6 +2,7 @@
 #include<stdlib.h>
 #include<iostream>
 #include<queue>
+#include<vector>
 
 using namespace std;
 typedef struct Node{
@@ -27,34 +28,36 @@ void insertBST(Node** root, int x){
             insertBST(&(*root)->rp, x);
     }
 }
-void insert_to_queue(Node* root, int i){
+void insert_to_queue(Node* root){
     if(root == NULL)
         return;
+
     queue<Node*> q;
     q.push(root);
-    while(q.empty()!=1){
-        if(i%2==0){
-        Node* temp = q.front();
-        q.pop();
-        cout<<temp->data<<" ";
-        if(temp->lp != NULL)
-            q.push(temp->lp);
+    int i = 0;
 
-        if(temp->rp != NULL)
-            q.push(temp->rp);
+    while(q.empty()!=1){
+        int n = q.size();
+        vector<int> a;
+        for(int j = 0; j < n; j++){
+            Node* temp = q.front();
+            q.pop();
+            a.push_back(temp->data);
+            if(temp->lp != NULL)
+                q.push(temp->lp);
+            if(temp->rp != NULL)
+                q.push(temp->rp);
+        }
+        if(i%2 == 0){
+            for(int j = 0; j < n; j++)
+                cout << a[j] << " ";
         }
         else{
-            Node* temp = q.front();
-        q.pop();
-        cout<<temp->data<<" ";
-        if(temp->rp != NULL)
-            q.push(temp->rp);
-
-        if(temp->lp != NULL)
-            q.push(temp->lp);
+            for(int j = n-1; j >= 0; j--)
+                cout << a[j] << " ";
         }
-}
-i++;
+        i++;
+    }
 }
 
 int main(){
