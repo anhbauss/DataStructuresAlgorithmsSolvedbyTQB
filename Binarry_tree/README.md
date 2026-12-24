@@ -49,3 +49,14 @@
 + Tiếp tục gọi hàm hienThi_inorder(root->rp) để duyệt các node thuộc cây con bên phải.
 + Sau khi kết thúc đệ quy, do cây ban đầu là cây nhị phân tìm kiếm nên các giá trị được in ra theo thứ tự tăng dần.
 
+# EX5:
+## Chi tiết giải thuật duyệt cây theo thứ tự preorder:
+
++ Input: Con trỏ root trỏ vào gốc của cây.
++ Dùng đệ quy để duyệt các node trong cây.
++ Nếu root bằng NULL thì kết thúc hàm.
++ In giá trị data của node hiện tại ra màn hình.
++ Gọi hàm hienThi_preorder(root->lp) để duyệt cây con bên trái.
++ Tiếp tục gọi hàm hienThi_preorder(root->rp) để duyệt cây con bên phải.
++ Tiếp tục như trên cho đến khi duyệt hết các node trong cây.
++ Các node sẽ được duyệt theo thứ tự gốc, trái, phải.
