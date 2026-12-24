@@ -2,6 +2,7 @@
 #include<stdlib.h>
 #include<iostream>
 #include<stack>
+#include<queue>
 
 using namespace std;
 typedef struct Node{
@@ -31,17 +32,25 @@ void insert_to_stack(Node* root){
     if(root == NULL)
         return;
     stack<Node*> s;
-    s.push(root);
-    while(s.empty()!=1){
+    queue<Node*> q;
+    q.push(root);
+    while(q.empty()!=1){
+        Node* temp = q.front();
+        q.pop();
+        s.push(temp);
+        if(temp->rp != NULL)
+            q.push(temp->rp);
+
+        if(temp->lp != NULL)
+            q.push(temp->lp);
+    }
+    while ((s.empty()!=1))
+    {
         Node* temp = s.top();
         s.pop();
         cout<<temp->data<<" ";
-        if(temp->lp != NULL)
-            s.push(temp->lp);
-
-        if(temp->rp != NULL)
-            s.push(temp->rp);
     }
+    
 }
 
 int main(){

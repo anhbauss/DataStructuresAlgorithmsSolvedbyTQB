@@ -100,3 +100,16 @@
   * Sau khi duyệt hết các node thuộc tầng hiện tại, kiểm tra nếu i%2==0 thì in các giá trị trong vector a từ đầu đến cuối, ngược lại thì in từ cuối về đầu.
   * Tăng biến i lên 1 để tiếp tục duyệt tầng tiếp theo.
 + Tiếp tục như trên cho đến khi hàng đợi rỗng thì sẽ duyệt được hết cây theo thứ tự xoắn ốc.
+
+# EX9:
+## Chi tiết giải thuật duyệt cây theo thứ tự reverse level order:
+- Input: Con trỏ root trỏ vào gốc của cây.
+- Dùng hai CTDL queue<Node*> và stack<Node*> để lưu các con trỏ trỏ vào các node trong cây.
+- Kiểm tra nếu root bằng NULL thì kết thúc hàm, nếu không thì đẩy root vào queue.
+- Duyệt hàng đợi cho đến khi hàng đợi rỗng:
+  - Tạo một con trỏ temp để lưu phần tử đầu tiên trong queue rồi dùng hàm pop() để xóa phần tử đó khỏi queue.
+  - Đẩy con trỏ temp vào stack.
+  - Nếu temp có node con bên phải thì đẩy temp->rp vào queue, tiếp theo nếu có node con bên trái thì đẩy temp->lp vào queue.
+- Sau khi hàng đợi rỗng thì tiếp tục duyệt stack bằng cách lấy phần tử trên cùng của stack, in giá trị data ra màn hình rồi xóa phần tử đó khỏi stack.
+- Do stack lấy các phần tử theo thứ tự ngược lại so với lúc đẩy vào nên các node sẽ được in từ tầng cuối cùng đến tầng đầu tiên và từ trái sang phải trong mỗi tầng.
+- Tiếp tục cho đến khi stack rỗng thì kết thúc giải thuật.
