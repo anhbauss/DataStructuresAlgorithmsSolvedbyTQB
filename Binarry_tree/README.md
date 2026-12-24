@@ -113,3 +113,18 @@
 - Sau khi hàng đợi rỗng thì tiếp tục duyệt stack bằng cách lấy phần tử trên cùng của stack, in giá trị data ra màn hình rồi xóa phần tử đó khỏi stack.
 - Do stack lấy các phần tử theo thứ tự ngược lại so với lúc đẩy vào nên các node sẽ được in từ tầng cuối cùng đến tầng đầu tiên và từ trái sang phải trong mỗi tầng.
 - Tiếp tục cho đến khi stack rỗng thì kết thúc giải thuật.
+
+# Ex10:
+## Chi tiết giải thuật duyệt cây nhị phân hoàn hảo theo thứ tự đặc biệt:
+
++ Dùng hàm cal_height để tính chiều cao của cây và lưu vào biến height.
++ Do cây là cây nhị phân hoàn hảo nên số lượng node trong cây là 2^height-1, tạo một mảng A có kích thước bằng số lượng node.
++ Dùng hàm insert_to_queue để duyệt cây theo thứ tự level order và lần lượt lưu các giá trị data của các node vào mảng A.
++ Khởi tạo biến node_Checked=0 để đếm số node đã duyệt ở các tầng trước đó.
++ Dùng biến i để duyệt lần lượt các tầng của cây:
+  * Tính số lượng node thuộc tầng hiện tại bằng 2^i và lưu vào biến num.
+  * Tạo hai biến index left và right lần lượt ứng với vị trí đầu tiên và cuối cùng của tầng hiện tại trong mảng A.
+  * In giá trị A[left] và A[right] ra màn hình, đồng thời tăng left lên 1 và giảm right đi 1.
+  * Tiếp tục như trên cho đến khi left và right gặp hoặc vượt qua nhau. Nếu left==right thì chỉ in giá trị tại vị trí đó một lần.
+  * Cộng num vào biến node_Checked để xác định vị trí bắt đầu của tầng tiếp theo.
++ Tiếp tục duyệt cho đến hết các tầng của cây thì kết thúc giải thuật.
