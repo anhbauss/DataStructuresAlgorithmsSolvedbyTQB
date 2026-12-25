@@ -28,9 +28,9 @@ void insert_to_BST(Node** root, int value){
         insert_to_BST(&(*root)->rp,value);
     }
 }
-Node* search_node_BST(Node* root, int value){
+Node* search_delete_node_BST(Node** root, int value){
     if(root==NULL) return NULL;
-    Node* temp = root;
+    Node* temp = *root;
     Node* parrent = NULL;
     while(temp!=NULL){
     if(temp->data==value) {
@@ -44,10 +44,11 @@ Node* search_node_BST(Node* root, int value){
         parrent = temp;
         temp=temp->rp;
     }
+    delete_node_BST(parrent,temp);
 }   return NULL;
 }
 
-void delete_node_BST(Node** root, Node* parrent, Node* child){
+void delete_node_BST(Node* parrent, Node* child){
     if(child->lp==NULL&& child->rp ==NULL) delete(child);
     if(child->rp==NULL){
         if(parrent->rp==child){
@@ -69,7 +70,21 @@ void delete_node_BST(Node** root, Node* parrent, Node* child){
             delete(child);
         }
     }
-    
+    else{
+        Node* temp=child->lp;
+        while(temp->rp!=NULL){
+            temp=temp->rp;
+        }
+        if(parrent->rp==child){
+            parrent->rp=temp;
+            delete(child);
+        }
+        else{
+            parrent->lp=temp;
+            delete(child);
+        }
+    }
+
 }
 
 
@@ -80,7 +95,7 @@ int main(){
     for(int i = 0; i < 5; i++){
         insert_to_BST(&root, a[i]);
     }
-    Node* searched = search_node_BST(root,3);
+    Node* searched = search_delete_node_BST(&root,3);
 
     return 0;
 }
