@@ -44,7 +44,7 @@ Node* search_node_BST(Node* root, int value){
         parrent = temp;
         temp=temp->rp;
     }
-}
+}   return NULL;
 }
 
 void print_result(Node* searched, Node* root, int value){
@@ -55,8 +55,10 @@ void print_result(Node* searched, Node* root, int value){
     else if(searched == NULL && root->data != value){
         cout<<"Khong tim duoc node co gia tri "<<value<<endl;
     }
-    if(searched->lp->data==value) cout<<"Tim thay node co gia tri "<<value<<" o phia ben trai nut "<<searched->data<<endl;
-    else if(searched->rp->data==value) cout<<"Tim thay node co gia tri "<<value<<" o phia ben phai nut "<<searched->data<<endl;
+    if(searched->lp->data==value && searched->lp!=NULL) 
+    cout<<"Tim thay node co gia tri "<<value<<" o phia ben trai nut "<<searched->data<<endl;
+    else if(searched->rp->data==value && searched->rp!=NULL) 
+    cout<<"Tim thay node co gia tri "<<value<<" o phia ben phai nut "<<searched->data<<endl;
 }
 
 
@@ -68,6 +70,7 @@ int main(){
         insert_to_BST(&root, a[i]);
     }
     Node* searched = search_node_BST(root,3);
+    print_result(searched, root, 3);
     return 0;
 }
 
