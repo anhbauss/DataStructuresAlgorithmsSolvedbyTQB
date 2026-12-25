@@ -1,5 +1,7 @@
 #include<stdio.h>
 #include<stdlib.h>
+#include<iostream>
+using namespace std;
 
 typedef struct Node{
     int data;
@@ -27,6 +29,14 @@ void insert_to_BST(Node** root, int value){
     }
 }
 
+void hienThi_preorder(Node* root) {
+    if (root == NULL)
+        return;
+    cout<<root->data<<" ";
+        hienThi_preorder(root->lp);
+    hienThi_preorder(root->rp);
+}
+
 int main(){
     Node* root = NULL;
     int a[5] = {10, 5, 15, 3, 7};
@@ -34,7 +44,7 @@ int main(){
     for(int i = 0; i < 5; i++){
         insert_to_BST(&root, a[i]);
     }
-    
+    hienThi_preorder(root);
     return 0;
 }
 
