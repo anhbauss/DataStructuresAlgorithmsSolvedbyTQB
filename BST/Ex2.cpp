@@ -28,14 +28,37 @@ void insert_to_BST(Node** root, int value){
         insert_to_BST(&(*root)->rp,value);
     }
 }
-
-void hienThi_preorder(Node* root) {
-    if (root == NULL)
-        return;
-    cout<<root->data<<" ";
-        hienThi_preorder(root->lp);
-    hienThi_preorder(root->rp);
+Node* search_node_BST(Node* root, int value){
+    if(root==NULL) return NULL;
+    Node* temp = root;
+    Node* parrent = NULL;
+    while(temp!=NULL){
+    if(temp->data==value) {
+        return parrent;
+    }
+    else if(temp->data>value){
+        parrent = temp;
+        temp=temp->lp;
+    }
+    else {
+        parrent = temp;
+        temp=temp->rp;
+    }
 }
+}
+
+void print_result(Node* searched, Node* root, int value){
+
+    if(searched == NULL && root->data == value){
+        cout<<"Tim thay node co gia tri "<<value<<" tai goc"<<endl;
+    }
+    else if(searched == NULL && root->data != value){
+        cout<<"Khong tim duoc node co gia tri "<<value<<endl;
+    }
+    if(searched->lp->data==value) cout<<"Tim thay node co gia tri "<<value<<" o phia ben trai nut "<<searched->data<<endl;
+    else if(searched->rp->data==value) cout<<"Tim thay node co gia tri "<<value<<" o phia ben phai nut "<<searched->data<<endl;
+}
+
 
 int main(){
     Node* root = NULL;
@@ -44,7 +67,7 @@ int main(){
     for(int i = 0; i < 5; i++){
         insert_to_BST(&root, a[i]);
     }
-    hienThi_preorder(root);
+    Node* searched = search_node_BST(root,3);
     return 0;
 }
 
