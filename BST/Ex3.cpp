@@ -28,13 +28,15 @@ void insert_to_BST(Node** root, int value){
         insert_to_BST(&(*root)->rp,value);
     }
 }
-Node* search_delete_node_BST(Node** root, int value){
-    if(root==NULL) return NULL;
+void delete_node_BST(Node** root, Node* parrent, Node* child);
+void search_delete_node_BST(Node** root, int value){
+    if(root==NULL) return;
     Node* temp = *root;
     Node* parrent = NULL;
     while(temp!=NULL){
     if(temp->data==value) {
-        return parrent;
+        delete_node_BST(root,parrent, temp);
+        return;
     }
     else if(temp->data>value){
         parrent = temp;
@@ -44,47 +46,45 @@ Node* search_delete_node_BST(Node** root, int value){
         parrent = temp;
         temp=temp->rp;
     }
-    delete_node_BST(parrent,temp);
-}   return NULL;
+}   return;
 }
 
-void delete_node_BST(Node* parrent, Node* child){
-    if(child->lp==NULL&& child->rp ==NULL) delete(child);
-    if(child->rp==NULL){
-        if(parrent->rp==child){
-            parrent->rp=child->lp;
-            delete(child);
-        }
-        else{
-            parrent->lp=child->lp;
-            delete(child);
-        }
+void delete_node_BST(Node** root, Node* parrent, Node* child){
+    Node** p;
+
+    if(parrent == NULL) p = root;
+    else if(parrent->rp == child)  p = &parrent->rp;
+    else p = &parrent->lp;
+    if(child->lp == NULL && child->rp == NULL){
+        *p = NULL;
+        delete(child);
     }
-    else if (child->lp==NULL){
-        if(parrent->rp==child){
-            parrent->rp=child->rp;
-            delete(child);
-        }
-        else{
-            parrent->lp=child->rp;
-            delete(child);
-        }
+    else if(child->rp == NULL){
+        *p = child->lp;
+        delete(child);
+    }
+    else if(child->lp == NULL){
+        *p = child->rp;
+        delete(child);
     }
     else{
-        Node* temp=child->lp;
-        while(temp->rp!=NULL){
-            temp=temp->rp;
-        }
-        if(parrent->rp==child){
-            parrent->rp=temp;
-            delete(child);
-        }
-        else{
-            parrent->lp=temp;
-            delete(child);
-        }
-    }
+        Node* temp = child->lp;
+        Node* temp_parrent = child;
 
+        while(temp->rp != NULL){
+            temp_parrent = temp;
+            temp = temp->rp;
+        }
+        child->data = temp->data;
+        delete_node_BST(root, temp_parrent, temp);
+    }
+}
+void hienThi_preorder(Node* root) {
+    if (root == NULL)
+        return;
+    printf("%d ", root->data);
+        hienThi_preorder(root->lp);
+    hienThi_preorder(root->rp);
 }
 
 
@@ -95,8 +95,8 @@ int main(){
     for(int i = 0; i < 5; i++){
         insert_to_BST(&root, a[i]);
     }
-    Node* searched = search_delete_node_BST(&root,3);
-
+    search_delete_node_BST(&root,3);
+    hienThi_preorder(root);
     return 0;
 }
 
