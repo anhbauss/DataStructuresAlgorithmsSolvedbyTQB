@@ -14,13 +14,27 @@ Node* createNode(int x){
     temp->rp = NULL;
     return temp;
 }
-void insertBST(Node** root, int x){
-    if(*root == NULL)
-        *root = createNode(x);
-    else{
-        if(x < (*root)->data)
-            insertBST(&(*root)->lp, x);
-        else if(x > (*root)->data)
-            insertBST(&(*root)->rp, x);
+void insert_to_BST(Node** root, int value){
+    Node* temp = createNode(value);
+        if(*root==NULL) {
+        (*root)= temp;
+    }
+    if((*root)->data>value){
+        insert_to_BST(&(*root)->lp,value);
+    }
+    else if((*root)->data<value){
+        insert_to_BST(&(*root)->rp,value);
     }
 }
+
+int main(){
+    Node* root = NULL;
+    int a[5] = {10, 5, 15, 3, 7};
+
+    for(int i = 0; i < 5; i++){
+        insert_to_BST(&root, a[i]);
+    }
+    
+    return 0;
+}
+
