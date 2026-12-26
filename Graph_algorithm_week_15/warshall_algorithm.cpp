@@ -1,8 +1,6 @@
 #include<iostream>
 #include<stdlib.h>
-
 #include<stdio.h>
-#include<iostream>
 #define MAX_DINH 100
 using namespace std;
 
@@ -19,6 +17,44 @@ struct Graph{
     int so_dinh;
     Node* cac_dinh[MAX_DINH];   
 };
+struct Matrix
+{
+    int rows;
+    int cols;
+    int M[MAX_DINH][MAX_DINH];
+};
+int cal_vector(int A[],int B[],int n){
+    int sum=0;
+    for(int i=0;i<n;i++){
+        sum+=A[i]*B[i];
+    }
+    return sum;
+}
+
+Matrix cal_mattrix(Matrix A, Matrix B){
+    int temp=1;
+    int B_tranverse[MAX_DINH][MAX_DINH];
+    for(int i=0;i<B.cols;i++){
+        for(int j=0;j<B.rows;j++){
+          B_tranverse[i][j]=B.M[j][i];
+        }
+    }
+    Matrix result;
+    for(int i=0;i<A.cols;i++){
+        for(int j=0;j<B.cols;j++){
+         result.M[i][j]=cal_vector(A.M[i],B_tranverse[j],A.rows);
+        }
+    }
+    result.rows=A.rows;
+    result.cols=B.cols;
+    //Chuẩn hóa phần tử 0,1
+    for(int i=0;i<result.cols;i++){
+        for(int j=0;j<result.rows;j++){
+            if(result.M[i][j]>1) result.M[i][j]=1;
+        }
+    }
+    return result;
+}
 
 void init_graph(Graph* g, int n){
     if (n>MAX_DINH) {
