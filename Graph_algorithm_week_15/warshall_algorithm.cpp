@@ -34,17 +34,6 @@ void add_edge(Graph* g, int u, int v, int value){
      return;
 }
 
-void print_graph(Graph* g){
-    int i=0,j=0;
-    if(g==nullptr) return;
-    for(i=0;i<g->so_dinh;i++){
-        for(j=0;j<g->so_dinh;j++){
-            cout<<g->Mattrix_graph[i][j]<<" ";
-        }
-        cout<<endl;
-    }
-    return;
-}
 
 
 struct Matrix
@@ -85,17 +74,6 @@ Matrix cal_mattrix(Matrix A, Matrix B){
     return result;
 }
 
-void init_graph(Graph* g, int n){
-    if (n>MAX_DINH) {
-        cout<<"Do thi qua lon, khoi tao lai"<<endl;
-        return;
-    }
-    g->so_dinh =n;
-    for(int i=0;i<n;i++){
-    g->cac_dinh[i]=nullptr;
-    }
-    return;
-}
 Matrix sum_matrix(Matrix A, Matrix B){
     if(A.rows!=B.rows || A.cols != B.cols) return NULL;
     for(int i=0;i<A.rows;i++){
@@ -126,3 +104,24 @@ Matrix cal_mattrix_path(Matrix input){
 }
 
 
+int main(){
+    Graph g;
+    int n;
+    cin>>n;
+    init_graph(&g,n);
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            int t;
+            cin>>t;
+            add_edge(&g,i,j,t);
+        }
+    }
+    Matrix Path = cal_mattrix_path(g.Mattrix_graph);
+    for(int i=0;i<n;i++){
+        for(int j=0;j<n;j++){
+            cout<<Path.M[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+    return 0;
+}
