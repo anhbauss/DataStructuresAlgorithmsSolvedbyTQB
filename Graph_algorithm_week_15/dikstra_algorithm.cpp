@@ -52,50 +52,52 @@ void print_graph(Graph* g){
 }
 int min_array(int A[],int n);
 Node* timdinh(int data,Node* p);
-int tim_trong_so(Node* p,int index);
-int* djisktra_algorithm(Graph g, Node* start){
-    int A[g.so_dinh],check=0;
+int* djisktra_algorithm(Graph g,int start){
+    int* A=new int[g.so_dinh];
+    bool visited[MAX_DINH]={false};
+    int check=0;
     for(int i=0;i<g.so_dinh;i++){
-        if(i==start->data) A[i]=0;
-        A[i]=INFINITY;
+        if(i==start) A[i]=0;
+        else A[i]=INFINITY;
     }
-    Node* temp = start;
-    int min_cur = start->data;
+    Node* temp;
+    int min_cur=start;
     while(check<g.so_dinh){
-       min_cur=min_array(A,g.so_dinh);
-       temp = timdinh(min_cur,temp);
-       int value_min = A[min_cur];
-       for(int i=0;i<g.so_dinh;i++){
-           int weight=tim_trong_so(temp,i);
-        A[i]=(value_min+weight>A[i])?value_min+weight:A[i];
-       }
-       check++;
+        min_cur=min_array(A,visited,g.so_dinh);
+        if(min_cur==-1) break;
+        visited[min_cur]=true;
+        temp=g.cac_dinh[min_cur];
+        int value_min=A[min_cur];
+        while(temp!=nullptr){
+            int i=temp->dinh_ke;
+            int weight=temp->trong_so;
+            if(visited[i]==false){
+                A[i]=(value_min+weight<A[i])?value_min+weight:A[i];
+            }
+            temp=temp->next;
+        }
+
+        check++;
     }
+
     return A;
 }
-int min_array(int A[],int n){
-    int temp=A[0];
-    int min=0;
+int min_array(int A[],bool visited[],int n){
+    int temp=INFINITY;
+    int min=-1;
     for(int i=0;i<n;i++){
-        temp=(temp>A[i])?A[i]:temp;
-        min = (temp>A[i]?i:min);
+        if(visited[i]==false && temp>A[i]){
+        temp=A[i];
+        min=i;  
     }
     return min;
 }
 Node* timdinh(int data,Node* p){
     while(p->next!=NULL){
         if(p->data==data) return p;
-        else p->next;
+        else p=p->next;
     }
     cout<<"Khong tim thay dinh"<<endl;
-    return NULL;
-}
-int tim_trong_so(Node* p,int index){
-    while(p->next!=NULL){
-        if(p->next->data==index) return p->trong_so;
-        else p->next;
-    }
-    cout<<"Khong co duong truc tiep giua hai dinh"<<endl;
     return NULL;
 }
 
