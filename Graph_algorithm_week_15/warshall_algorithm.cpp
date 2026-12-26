@@ -27,8 +27,7 @@ void init_graph(Graph* g, int n){
 
 void add_edge(Graph* g, int u, int v, int value){
      int* temp;
-     temp = &(g->Mattrix_graph[0][0]);
-     temp += u*MAX_DINH;
+     temp = &(g->Mattrix_graph[u][0]);
      temp += v;
      *temp = value;
      return;
@@ -51,23 +50,25 @@ int cal_vector(int A[],int B[],int n){
 }
 
 Matrix cal_mattrix(Matrix A, Matrix B){
+    if(A.cols!=B.rows) return Matrix{};
     int B_tranverse[MAX_DINH][MAX_DINH];
+    //Chuyển vị ma trận B
     for(int i=0;i<B.cols;i++){
         for(int j=0;j<B.rows;j++){
           B_tranverse[i][j]=B.M[j][i];
         }
     }
-    Matrix result;
-    for(int i=0;i<A.cols;i++){
+    Matrix result={};
+    for(int i=0;i<A.rows;i++){
         for(int j=0;j<B.cols;j++){
-         result.M[i][j]=cal_vector(A.M[i],B_tranverse[j],A.rows);
+         result.M[i][j]=cal_vector(A.M[i],B_tranverse[j],A.cols);
         }
     }
     result.rows=A.rows;
     result.cols=B.cols;
     //Chuẩn hóa phần tử 0,1
-    for(int i=0;i<result.cols;i++){
-        for(int j=0;j<result.rows;j++){
+    for(int i=0;i<result.rows;i++){
+        for(int j=0;j<result.cols;j++){
             if(result.M[i][j]>1) result.M[i][j]=1;
         }
     }
@@ -75,19 +76,23 @@ Matrix cal_mattrix(Matrix A, Matrix B){
 }
 
 Matrix sum_matrix(Matrix A, Matrix B){
-    if(A.rows!=B.rows || A.cols != B.cols) return NULL;
+    if(A.rows!=B.rows || A.cols != B.cols) return Matrix{};
     for(int i=0;i<A.rows;i++){
         for(int j=0;j<A.cols;j++){
             A.M[i][j]+=B.M[i][j];
-            (A.M[i][j]>1)?1:A.M[i][j];
+            A.M[i][j]=(A.M[i][j]>1)?1:A.M[i][j];
         }
     }
     return A;
 }
 
 Matrix cal_mattrix_path(Matrix input){
-    if(input.rows!=input.cols) return nullptr;
-    Matrix Path,temp;
+    if(input.rows!=input.cols) return Matrix{};
+    Matrix Path={},temp={};
+    Path.rows= input.rows;
+    Path.cols = input.cols;
+    temp.rows= input.rows;
+    temp.cols = input.cols;
     for(int i=0;i<input.rows;i++){
         for(int j=0;j<input.cols;j++){
             Path.M[i][j]=0;
@@ -95,11 +100,10 @@ Matrix cal_mattrix_path(Matrix input){
         }
     }
     for(int i=0;i<input.rows;i++){
-    sum_matrix(Path,temp);
+    Path=sum_matrix(Path,temp);
     temp=cal_mattrix(temp,input);
     }
-    Path.rows= input.rows;
-    Path.cols = input.cols;
+    
     return Path;    
 }
 
