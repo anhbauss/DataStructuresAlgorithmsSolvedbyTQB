@@ -6,17 +6,47 @@ using namespace std;
 
 //Giai thuat tim kiem xem có tồn tại đường đi trong đồ thị không
 
-
-struct Node{
-    int data;
-    int dinh_ke;
-    struct Node* next;
-};
-
 struct Graph{
     int so_dinh;
-    Node* cac_dinh[MAX_DINH];   
+    int Mattrix_graph[MAX_DINH][MAX_DINH];
 };
+void init_graph(Graph* g, int n){
+    if (n>MAX_DINH) {
+        cout<<"Do thi qua lon, khoi tao lai"<<endl;
+        return;
+    }
+    int i,j;
+    g->so_dinh=n;
+    for(i=0;i<n;i++){
+        for(j=0;j<n;j++){
+            g->Mattrix_graph[i][j]=0;
+        }
+    }
+    return;
+}
+
+void add_edge(Graph* g, int u, int v, int value){
+     int* temp;
+     temp = &(g->Mattrix_graph[0][0]);
+     temp += u*MAX_DINH;
+     temp += v;
+     *temp = value;
+     return;
+}
+
+void print_graph(Graph* g){
+    int i=0,j=0;
+    if(g==nullptr) return;
+    for(i=0;i<g->so_dinh;i++){
+        for(j=0;j<g->so_dinh;j++){
+            cout<<g->Mattrix_graph[i][j]<<" ";
+        }
+        cout<<endl;
+    }
+    return;
+}
+
+
 struct Matrix
 {
     int rows;
@@ -79,15 +109,20 @@ Matrix sum_matrix(Matrix A, Matrix B){
 
 Matrix cal_mattrix_path(Matrix input){
     if(input.rows!=input.cols) return nullptr;
-    Matrix temp;
+    Matrix Path,temp;
     for(int i=0;i<input.rows;i++){
         for(int j=0;j<input.cols;j++){
-            temp.M[i][j]=0;
+            Path.M[i][j]=0;
+            temp.M[i][j]=input.M[i][j];
         }
     }
-    int 
     for(int i=0;i<input.rows;i++){
-    
+    sum_matrix(Path,temp);
+    temp=cal_mattrix(temp,input);
     }
-    
+    Path.rows= input.rows;
+    Path.cols = input.cols;
+    return Path;    
 }
+
+
