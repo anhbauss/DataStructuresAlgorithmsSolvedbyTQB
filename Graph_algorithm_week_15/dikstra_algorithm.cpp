@@ -82,8 +82,22 @@ int min_array(int A[],int n){
     }
     return min;
 }
-Node* timdinh(int data,Node* p){}
-int tim_trong_so(Node* p,int index);
+Node* timdinh(int data,Node* p){
+    while(p->next!=NULL){
+        if(p->data==data) return p;
+        else p->next;
+    }
+    cout<<"Khong tim thay dinh"<<endl;
+    return NULL;
+}
+int tim_trong_so(Node* p,int index){
+    while(p->next!=NULL){
+        if(p->next->data==index) return p->trong_so;
+        else p->next;
+    }
+    cout<<"Khong co duong truc tiep giua hai dinh"<<endl;
+    return NULL;
+}
 
 int main(){
     Graph g;
