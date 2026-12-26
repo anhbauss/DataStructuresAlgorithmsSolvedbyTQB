@@ -110,22 +110,54 @@ Matrix cal_mattrix_path(Matrix input){
 
 int main(){
     Graph g;
-    int n;
-    cin>>n;
+    int n=11;
+
     init_graph(&g,n);
+    
+    add_edge(&g,0,5,1); // D1
+    add_edge(&g,5,0,1);
+    add_edge(&g,5,6,1); // D2
+    add_edge(&g,6,5,1);
+    add_edge(&g,6,7,1); // D3
+    add_edge(&g,7,6,1);
+    add_edge(&g,7,0,1); // D4
+    add_edge(&g,0,7,1);
+    add_edge(&g,0,8,1); // D5
+    add_edge(&g,8,0,1);
+    add_edge(&g,0,9,1); // D6
+    add_edge(&g,9,0,1);
+    add_edge(&g,0,10,1); // D7
+    add_edge(&g,10,0,1);
+    add_edge(&g,0,1,1); // D8
+    add_edge(&g,1,0,1);
+    add_edge(&g,1,2,1); // D9
+    add_edge(&g,2,1,1);
+    add_edge(&g,2,3,1); // D10
+    add_edge(&g,3,2,1);
+    add_edge(&g,1,3,1); // D11
+    add_edge(&g,3,1,1);
+    add_edge(&g,3,4,1); // D12
+    add_edge(&g,4,3,1);
+    add_edge(&g,5,4,1); // D13
+    add_edge(&g,4,5,1);
+    Matrix input={};
+    input.rows=g.so_dinh;
+    input.cols=g.so_dinh;
+
     for(int i=0;i<n;i++){
         for(int j=0;j<n;j++){
-            int t;
-            cin>>t;
-            add_edge(&g,i,j,t);
+            input.M[i][j]=g.Mattrix_graph[i][j];
         }
     }
-    Matrix Path = cal_mattrix_path(g.Mattrix_graph);
+
+    Matrix Path=cal_mattrix_path(input);
+
     for(int i=0;i<n;i++){
         for(int j=0;j<n;j++){
-            cout<<Path.M[i][j]<<" ";
+            cout<<Path.M[i][j]<<"  ";
         }
         cout<<endl;
     }
+
     return 0;
 }
