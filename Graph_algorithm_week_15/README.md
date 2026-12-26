@@ -56,3 +56,39 @@
         - Dùng hàm cal_mattrix(temp,input) để nhân temp với ma trận kề ban đầu, mục đích để tính lũy thừa tiếp theo của ma trận kề.
     * Tiếp tục duyệt cho đến khi đã cộng hết các ma trận từ A đến A^n.
     * Trả về ma trận Path.
+
+# Giải thuật tìm đường đi ngắn nhất trong đồ thị Dijkstra
+## Ý tưởng:
+- Biểu diễn đồ thị bằng danh sách kề, trong đó mỗi phần tử của mảng cac_dinh là một con trỏ trỏ đến danh sách các cạnh xuất phát từ đỉnh tương ứng.
+- Sử dụng mảng A[] để lưu khoảng cách ngắn nhất tạm thời từ đỉnh xuất phát đến các đỉnh còn lại trong đồ thị.
+- Ban đầu gán khoảng cách từ đỉnh xuất phát đến chính nó bằng 0, khoảng cách đến các đỉnh còn lại bằng INFINITY.
+- Sử dụng mảng visited[] để đánh dấu các đỉnh đã được xác định khoảng cách ngắn nhất.
+- Tại mỗi lần duyệt, tìm đỉnh chưa được đánh dấu có giá trị nhỏ nhất trong mảng A[], sau đó đánh dấu đỉnh này và duyệt danh sách các đỉnh kề của nó.
+- Với mỗi đỉnh kề chưa được đánh dấu, tính khoảng cách từ đỉnh xuất phát đến đỉnh kề thông qua đỉnh đang duyệt. Nếu khoảng cách mới nhỏ hơn khoảng cách hiện tại trong mảng A[] thì cập nhật lại giá trị tương ứng.
+- Tiếp tục thực hiện cho đến khi đã duyệt hết các đỉnh hoặc không còn đỉnh nào có thể đi đến từ đỉnh xuất phát.
+## Chi tiết giải thuật:
+- Hàm min_array(int A[], bool visited[], int n):
+  - Input: Mảng khoảng cách A[], mảng đánh dấu visited[] và số đỉnh n của đồ thị.
+  - Output: Chỉ số của đỉnh chưa được đánh dấu có khoảng cách nhỏ nhất.
+  - Khởi tạo biến temp=INFINITY để lưu giá trị nhỏ nhất tìm được và biến min=-1 để lưu chỉ số tương ứng.
+  - Dùng biến index i để duyệt lần lượt các phần tử trong mảng A[].
+  - Nếu visited[i]==false và temp>A[i] thì gán temp=A[i] và min=i.
+  - Sau khi duyệt hết mảng thì trả về min. Nếu min=-1 thì không còn đỉnh chưa được đánh dấu có khoảng cách nhỏ hơn INFINITY.
+- Hàm djisktra_algorithm(Graph g, int start):
+  - Input: Đồ thị g được biểu diễn bằng danh sách kề và chỉ số start của đỉnh xuất phát.
+  - Output: Con trỏ trỏ đến mảng A[] lưu khoảng cách ngắn nhất từ đỉnh xuất phát đến các đỉnh còn lại.
+  - Cấp phát động mảng A[] có kích thước bằng g.so_dinh.
+  - Khởi tạo mảng visited[] với tất cả các phần tử bằng false và biến check=0 để đếm số đỉnh đã được duyệt.
+  - Dùng biến index i để duyệt mảng A[], nếu i==start thì gán A[i]=0, ngược lại gán A[i]=INFINITY.
+  - Tạo con trỏ temp để duyệt danh sách kề và biến min_cur để lưu chỉ số đỉnh đang duyệt.
+  - Trong khi check<g.so_dinh:
+    - Dùng hàm min_array(A,visited,g.so_dinh) để tìm đỉnh chưa được đánh dấu có khoảng cách nhỏ nhất rồi gán chỉ số của đỉnh đó cho min_cur.
+    - Nếu min_cur==-1 thì thoát khỏi vòng lặp.
+    - Gán visited[min_cur]=true để đánh dấu đỉnh đã được xác định khoảng cách ngắn nhất.
+    - Gán temp=g.cac_dinh[min_cur] để truy cập danh sách kề của đỉnh đang duyệt.
+    - Gán value_min=A[min_cur] để lưu khoảng cách từ đỉnh xuất phát đến đỉnh đang duyệt.
+    - Trong khi temp khác nullptr thì lấy chỉ số đỉnh kề i=temp->dinh_ke và trọng số cạnh weight=temp->trong_so.
+    - Nếu visited[i]==false thì so sánh value_min+weight với A[i]. Nếu value_min+weight nhỏ hơn A[i] thì cập nhật A[i]=value_min+weight, ngược lại giữ nguyên A[i].
+    - Gán temp=temp->next để tiếp tục duyệt các Node còn lại trong danh sách kề.
+    - Sau khi duyệt hết danh sách kề thì tăng check thêm 1 đơn vị.
+  - Sau khi kết thúc vòng lặp thì trả về A.
